@@ -1,0 +1,414 @@
+/* ===============================
+   GLOBAL STYLING
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf2ff, #f8fbff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #10234a;
+}
+
+/* ===============================
+   MAIN AUTH CONTAINER
+================================ */
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 950px;
+    max-width: 100%;
+    min-height: 600px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(12, 47, 105, 0.15);
+}
+
+/* ===============================
+   LEFT BRANDING SECTION
+================================ */
+
+.brand-section {
+    background:
+        linear-gradient(
+            160deg,
+            #092858 0%,
+            #1555a3 55%,
+            #387ac8 100%
+        );
+
+    color: white;
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background */
+
+.brand-section::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    bottom: -160px;
+    right: -120px;
+}
+
+.brand-section::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    top: 130px;
+    right: -120px;
+}
+
+/* Logo */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.shield {
+    font-size: 40px;
+}
+
+.brand-logo h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.brand-logo p {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+/* Branding Content */
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-content h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 750;
+}
+
+.brand-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e0edff;
+    max-width: 300px;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-footer p {
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+/* ===============================
+   RIGHT AUTH SECTION
+================================ */
+
+.auth-section {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.form-box {
+    width: 100%;
+}
+
+.form-box h1 {
+    font-size: 30px;
+    font-weight: 750;
+    color: #10234a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+/* ===============================
+   INPUT FIELDS
+================================ */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #263d63;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #cbd8ec;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #f8fbff;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #1764d6;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(23, 100, 214, 0.12);
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* ===============================
+   PASSWORD BUTTON
+================================ */
+
+.show-password {
+    display: block;
+    margin-top: 9px;
+    padding: 3px 0;
+    background: none;
+    border: none;
+    color: #1358bd;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.show-password:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   REMEMBER ME / FORGOT PASSWORD
+================================ */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 13px;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.form-options input {
+    accent-color: #1358bd;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: #1358bd;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(90deg, #073575, #1258b6);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(90deg, #1258b6, #073575);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid #1258b6;
+    border-radius: 8px;
+    background: white;
+    color: #0e438f;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.secondary-btn:hover {
+    background: #eff6ff;
+}
+
+/* ===============================
+   DIVIDER
+================================ */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 24px 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #dbe3f0;
+    flex: 1;
+}
+
+/* ===============================
+   REGISTRATION
+================================ */
+
+.account-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===============================
+   MESSAGES
+================================ */
+
+#authMessage {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.demo-notice {
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* ===============================
+   ACCESSIBILITY
+================================ */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        width: 500px;
+    }
+
+    .brand-section {
+        min-height: 250px;
+        padding: 30px;
+    }
+
+    .brand-content h1 {
+        font-size: 28px;
+    }
+
+    .brand-content p {
+        font-size: 14px;
+    }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .auth-section {
+        padding: 35px 30px;
+    }
+
+    .form-box h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .auth-section {
+        padding: 30px 20px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+    }
+}
