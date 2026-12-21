@@ -1,21 +1,152 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Insurance Release Automation Platform</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 
 <body>
 
-<h1>Insurance Release Automation Platform</h1>
+<div class="dashboard">
 
-<h2>Release Dashboard</h2>
+    <aside class="sidebar">
+        <h2>🛡️ InsuranceOps</h2>
 
-<p>Current Release Version : v1.0</p>
+        <nav aria-label="Main navigation">
+            <a href="#overview">📊 Overview</a>
+            <a href="#releases">🚀 Releases</a>
+            <a href="#environments">🌍 Environments</a>
+            <a href="#pipeline">⚙️ CI/CD Pipeline</a>
+        </nav>
 
-<p>Deployment Status : Successful</p>
+        <div class="sidebar-footer">
+            DevOps Release Platform
+        </div>
+    </aside>
 
-<p>Environment : Production</p>
+    <main class="main-content" id="overview">
+
+        <header class="header">
+            <div>
+                <p class="subtitle">Release Management</p>
+                <h1>Insurance Release Automation Platform</h1>
+                <p>Monitor and manage application releases</p>
+            </div>
+
+            <span class="demo-badge">DEMO DASHBOARD</span>
+        </header>
+
+        <section id="releases">
+            <h2>Release Overview</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <p>Current Release</p>
+                    <h2 id="releaseVersion">v1.0</h2>
+                    <span>Application Version</span>
+                </div>
+
+                <div class="card">
+                    <p>Deployment Status</p>
+                    <h2 id="deploymentStatus" class="success">
+                        Successful
+                    </h2>
+                    <span>Demo release status</span>
+                </div>
+
+                <div class="card">
+                    <p>Environment</p>
+                    <h2 id="currentEnvironment">Production</h2>
+                    <span>Selected environment</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="panel" id="environments">
+
+            <h2>Environment Management</h2>
+
+            <p>Select an environment to view its demo release details.</p>
+
+            <label for="environmentSelect">
+                Choose Environment
+            </label>
+
+            <select id="environmentSelect">
+                <option value="dev">Development</option>
+                <option value="qa">QA</option>
+                <option value="prod" selected>Production</option>
+            </select>
+
+            <div class="environment-info">
+                <p>
+                    <strong>Selected:</strong>
+                    <span id="selectedEnvironment">Production</span>
+                </p>
+
+                <p>
+                    <strong>Release:</strong>
+                    <span id="selectedVersion">v1.0</span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="selectedStatus">Successful</span>
+                </p>
+            </div>
+
+        </section>
+
+        <section class="panel" id="pipeline">
+
+            <h2>CI/CD Pipeline</h2>
+            <p>Illustrative release workflow, not live Jenkins results.</p>
+
+            <div class="pipeline">
+
+                <div class="stage">
+                    <span>01</span>
+                    <h3>GitHub</h3>
+                    <p>Source Code</p>
+                </div>
+
+                <div class="stage">
+                    <span>02</span>
+                    <h3>Jenkins</h3>
+                    <p>Build & Test</p>
+                </div>
+
+                <div class="stage">
+                    <span>03</span>
+                    <h3>Docker</h3>
+                    <p>Container Image</p>
+                </div>
+
+                <div class="stage">
+                    <span>04</span>
+                    <h3>Kubernetes</h3>
+                    <p>Deployment</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Insurance Release Automation Platform |
+            DevOps Portfolio Project
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

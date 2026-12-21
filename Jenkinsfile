@@ -31,7 +31,8 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo 'Building Docker Image'
-                //docker image creation
+                sh 'docker build -t insurance-app:v2 .'
+
             }
         }
         stage('Docker Push') {
@@ -45,11 +46,11 @@ pipeline {
                 echo 'Waiting for QA Sign Off'
             }
         }
-        stage('Deployment') {
+        stage('Kubernetes Deployment') {
             steps {
-                echo 'Deploying to Kubernetes'
-            }
-        }
+                sh 'kubectl apply -f kubernetes/'
+    }
+}
 
     }
 }
