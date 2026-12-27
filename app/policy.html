@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Insurance Plans | SecureLife Insurance</title>
+
+    <link rel="stylesheet" href="policy.css">
+    <script src="policy.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">🛡️</span>
+
+            <div>
+                <h2>SecureLife</h2>
+                <p>Insurance</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="customer.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="customer.html#policies">
+                📋 My Policies
+            </a>
+
+            <a href="policy.html" class="active" aria-current="page">
+                🛒 Buy Policy
+            </a>
+
+            <a href="#upcoming">
+                📄 Claims
+            </a>
+
+            <a href="#upcoming">
+                📁 Documents
+            </a>
+
+            <a href="customer.html#profile">
+                👤 Profile
+            </a>
+
+            <a href="login.html">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SecureLife Insurance</p>
+            <small>Frontend Demo Application</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="topbar">
+
+            <div class="search-wrapper">
+
+                <label for="searchPlans" class="visually-hidden">
+                    Search insurance plans
+                </label>
+
+                <input
+                    type="search"
+                    id="searchPlans"
+                    placeholder="Search insurance plans..."
+                >
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="notification" aria-label="Notifications">
+                    🔔
+                </span>
+
+                <div class="user-profile">
+                    <span class="avatar">SP</span>
+                    <span class="username">Somdutta Pal</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div>
+                <p class="eyebrow">SECURELIFE INSURANCE</p>
+
+                <h1>Our Insurance Plans</h1>
+
+                <p>
+                    Choose the perfect plan for your needs
+                </p>
+            </div>
+
+            <span class="demo-badge">
+                DEMO PLANS
+            </span>
+
+        </section>
+
+
+        <!-- INSURANCE PLANS -->
+
+        <section class="plans-grid" aria-label="Available insurance plans">
+
+            <!-- PLAN 1 -->
+
+            <article class="plan-card">
+
+                <div class="plan-icon blue-icon">
+                    🛡️
+                </div>
+
+                <h2>Life Protect Plus</h2>
+
+                <p class="plan-description">
+                    Comprehensive life coverage for your family.
+                </p>
+
+                <ul class="plan-features">
+                    <li>Life Cover: ₹5,00,000</li>
+                    <li>Premium: ₹1,999/month</li>
+                    <li>Term: 20 Years</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="buy-btn"
+                    data-plan="Life Protect Plus"
+                >
+                    Buy Now
+                </button>
+
+            </article>
+
+
+            <!-- PLAN 2 -->
+
+            <article class="plan-card">
+
+                <div class="plan-icon family-icon">
+                    👨‍👩‍👧
+                </div>
+
+                <h2>Family Secure Plan</h2>
+
+                <p class="plan-description">
+                    Complete protection for your loved ones.
+                </p>
+
+                <ul class="plan-features">
+                    <li>Life Cover: ₹10,00,000</li>
+                    <li>Premium: ₹2,999/month</li>
+                    <li>Term: 25 Years</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="buy-btn"
+                    data-plan="Family Secure Plan"
+                >
+                    Buy Now
+                </button>
+
+            </article>
+
+
+            <!-- PLAN 3 -->
+
+            <article class="plan-card">
+
+                <div class="plan-icon health-icon">
+                    ❤️
+                </div>
+
+                <h2>Health Shield</h2>
+
+                <p class="plan-description">
+                    Stay healthy, stay secure.
+                </p>
+
+                <ul class="plan-features">
+                    <li>Health Cover: ₹2,00,000</li>
+                    <li>Premium: ₹999/month</li>
+                    <li>Term: 1 Year</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="buy-btn"
+                    data-plan="Health Shield"
+                >
+                    Buy Now
+                </button>
+
+            </article>
+
+
+            <!-- PLAN 4 -->
+
+            <article class="plan-card">
+
+                <div class="plan-icon savings-icon">
+                    💰
+                </div>
+
+                <h2>Savings Plan</h2>
+
+                <p class="plan-description">
+                    Build your savings with confidence.
+                </p>
+
+                <ul class="plan-features">
+                    <li>Sum Assured: ₹3,00,000</li>
+                    <li>Premium: ₹1,499/month</li>
+                    <li>Term: 15 Years</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="buy-btn"
+                    data-plan="Savings Plan"
+                >
+                    Buy Now
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- INFORMATION MESSAGE -->
+
+        <p id="policyMessage" role="status" aria-live="polite"></p>
+
+
+        <!-- UPCOMING MODULES -->
+
+        <section class="info-panel" id="upcoming">
+
+            <h2>More Insurance Services</h2>
+
+            <p>
+                Claims Management and Document Services
+                will be available in upcoming frontend modules.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>
+                © SecureLife Insurance |
+                Insurance Release Automation Platform
+            </p>
+
+            <span>
+                Frontend Demonstration
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
