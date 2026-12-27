@@ -5,12 +5,17 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // =======================================
+    // Get HTML Elements
+    // =======================================
+
     const searchInput = document.getElementById("searchInput");
     const dashboardMessage = document.getElementById("dashboardMessage");
 
     const policyItems = document.querySelectorAll(".policy-item");
     const policyButtons = document.querySelectorAll(".small-btn");
     const actionButtons = document.querySelectorAll(".action-btn");
+
 
     // =======================================
     // Display Dashboard Messages
@@ -22,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dashboardMessage.style.color = color;
 
     }
+
 
     // =======================================
     // Search Policies
@@ -68,6 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
     // =======================================
     // View Policy Details
     // =======================================
@@ -75,8 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
     policyButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
-
-            const policyName = button.dataset.policy;
 
             const selectedPolicy = button.closest(".policy-item");
 
@@ -100,15 +105,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
     // =======================================
-    // Quick Actions
+    // Quick Actions Navigation
     // =======================================
+
+    // Routes to other frontend modules
+
+    const actionRoutes = {
+        "Buy New Policy": "policy.html",
+        "File a Claim": "claims.html",
+        "Track Claim": "claims.html"
+    };
 
     actionButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
 
             const actionName = button.dataset.action;
+
+            const destination = actionRoutes[actionName];
+
+            // Navigate if the module exists
+
+            if (destination) {
+
+                window.location.href = destination;
+
+                return;
+
+            }
+
+            // Display demo message for unavailable modules
 
             showMessage(
                 actionName +
@@ -118,6 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
+
 
     // =======================================
     // Notification Demo
@@ -139,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
         notification.style.cursor = "pointer";
 
     }
+
 
     // =======================================
     // Dashboard Loaded

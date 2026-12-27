@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Insurance Release Automation Platform</title>
+    <title>Release Dashboard | SecureLife Insurance</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
@@ -12,136 +13,350 @@
 
 <body>
 
-<div class="dashboard">
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
-        <h2>🛡️ InsuranceOps</h2>
 
-        <nav aria-label="Main navigation">
-            <a href="#overview">📊 Overview</a>
-            <a href="#releases">🚀 Releases</a>
-            <a href="#environments">🌍 Environments</a>
-            <a href="#pipeline">⚙️ CI/CD Pipeline</a>
+        <div class="brand">
+            <span class="brand-icon">🛡️</span>
+
+            <div>
+                <h2>SecureLife</h2>
+                <p>Insurance</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="customer.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="customer.html#policies">
+                📋 My Policies
+            </a>
+
+            <a href="policy.html">
+                🛒 Buy Policy
+            </a>
+
+            <a href="claims.html">
+                📄 Claims
+            </a>
+
+            <a href="index.html" class="active" aria-current="page">
+                🚀 Release Dashboard
+            </a>
+
+            <a href="#pipeline">
+                ⚙️ CI/CD Pipeline
+            </a>
+
+            <a href="#techStack">
+                🧰 Tech Stack
+            </a>
+
+            <a href="login.html">
+                🚪 Logout
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">
-            DevOps Release Platform
+            <p>Insurance Release Automation Platform</p>
+            <small>DevOps Portfolio Project</small>
         </div>
+
     </aside>
 
-    <main class="main-content" id="overview">
 
-        <header class="header">
-            <div>
-                <p class="subtitle">Release Management</p>
-                <h1>Insurance Release Automation Platform</h1>
-                <p>Monitor and manage application releases</p>
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="system-indicator">
+                <span class="indicator-dot"></span>
+                <span>Demo Dashboard</span>
             </div>
 
-            <span class="demo-badge">DEMO DASHBOARD</span>
+            <div class="topbar-right">
+                <span class="last-updated">
+                    Sample deployment information
+                </span>
+            </div>
+
         </header>
 
-        <section id="releases">
-            <h2>Release Overview</h2>
 
-            <div class="cards">
+        <!-- PAGE HEADING -->
 
-                <div class="card">
-                    <p>Current Release</p>
-                    <h2 id="releaseVersion">v1.0</h2>
-                    <span>Application Version</span>
-                </div>
+        <section class="page-heading">
 
-                <div class="card">
-                    <p>Deployment Status</p>
-                    <h2 id="deploymentStatus" class="success">
-                        Successful
-                    </h2>
-                    <span>Demo release status</span>
-                </div>
+            <div>
+                <p class="eyebrow">DEVOPS RELEASE MANAGEMENT</p>
 
-                <div class="card">
-                    <p>Environment</p>
-                    <h2 id="currentEnvironment">Production</h2>
-                    <span>Selected environment</span>
-                </div>
+                <h1>Insurance Release Automation Platform</h1>
 
+                <p>
+                    Monitor releases, deployments and application delivery
+                </p>
             </div>
-        </section>
 
-        <section class="panel" id="environments">
+            <div class="heading-actions">
 
-            <h2>Environment Management</h2>
+                <label for="environmentSelect" class="visually-hidden">
+                    Select environment
+                </label>
 
-            <p>Select an environment to view its demo release details.</p>
+                <select id="environmentSelect">
+                    <option value="dev">Development</option>
+                    <option value="qa">QA</option>
+                    <option value="prod" selected>Production</option>
+                </select>
 
-            <label for="environmentSelect">
-                Choose Environment
-            </label>
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="deployButton"
+                >
+                    Deploy New Release
+                </button>
 
-            <select id="environmentSelect">
-                <option value="dev">Development</option>
-                <option value="qa">QA</option>
-                <option value="prod" selected>Production</option>
-            </select>
-
-            <div class="environment-info">
-                <p>
-                    <strong>Selected:</strong>
-                    <span id="selectedEnvironment">Production</span>
-                </p>
-
-                <p>
-                    <strong>Release:</strong>
-                    <span id="selectedVersion">v1.0</span>
-                </p>
-
-                <p>
-                    <strong>Status:</strong>
-                    <span id="selectedStatus">Successful</span>
-                </p>
             </div>
 
         </section>
 
-        <section class="panel" id="pipeline">
 
-            <h2>CI/CD Pipeline</h2>
-            <p>Illustrative release workflow, not live Jenkins results.</p>
+        <!-- DEMO NOTICE -->
 
-            <div class="pipeline">
+        <div class="demo-banner">
+            Demo Mode: Deployment information is illustrative.
+            This dashboard is not connected to live Jenkins or Kubernetes APIs.
+        </div>
 
-                <div class="stage">
-                    <span>01</span>
+
+        <!-- RELEASE SUMMARY -->
+
+        <section class="summary-grid" aria-label="Release summary">
+
+            <div class="summary-card">
+
+                <span class="summary-icon blue">🚀</span>
+
+                <p>Current Version</p>
+
+                <h2 id="releaseVersion">v1.0</h2>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span class="summary-icon green">✅</span>
+
+                <p>Deployment Status</p>
+
+                <h2 id="deploymentStatus" class="status-text">
+                    Successful
+                </h2>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span class="summary-icon purple">🖥️</span>
+
+                <p>Build Number</p>
+
+                <h2 id="buildNumber">#108</h2>
+
+            </div>
+
+            <div class="summary-card">
+
+                <span class="summary-icon orange">🕒</span>
+
+                <p>Deployed At</p>
+
+                <h2 id="deployedAt" class="date-text">
+                    Nov 09, 2026
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- RELEASE DETAILS -->
+
+        <div class="content-grid">
+
+            <!-- DEPLOYMENT HISTORY -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <h2>Deployment History</h2>
+
+                    <span class="demo-label">SAMPLE DATA</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Environment</th>
+                                <th>Status</th>
+                                <th>Deployed On</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="deploymentTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- PIPELINE STAGES -->
+
+            <section class="panel" id="pipeline">
+
+                <div class="panel-header">
+                    <h2>CI/CD Pipeline Stages</h2>
+
+                    <span class="demo-label">ILLUSTRATIVE</span>
+                </div>
+
+                <div class="pipeline-stages">
+
+                    <div class="pipeline-stage">
+                        <span class="stage-icon">📦</span>
+                        <h3>Build</h3>
+                        <p>Application Build</p>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span class="stage-icon">🔍</span>
+                        <h3>Code Quality</h3>
+                        <p>Quality Checks</p>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span class="stage-icon">🛡️</span>
+                        <h3>Security Scan</h3>
+                        <p>Image Scanning</p>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span class="stage-icon">🐳</span>
+                        <h3>Docker Build</h3>
+                        <p>Container Image</p>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span class="stage-icon">☸️</span>
+                        <h3>Deploy</h3>
+                        <p>Kubernetes</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- DEVOPS TECH STACK -->
+
+        <section class="panel tech-stack-panel" id="techStack">
+
+            <div class="panel-header">
+                <h2>Our DevOps Tech Stack</h2>
+            </div>
+
+            <p class="section-description">
+                Tools explored or planned as part of the
+                Insurance Release Automation Platform project.
+            </p>
+
+            <div class="tech-grid">
+
+                <div class="tech-card">
+                    <span>🐙</span>
                     <h3>GitHub</h3>
-                    <p>Source Code</p>
+                    <p>Source Control</p>
                 </div>
 
-                <div class="stage">
-                    <span>02</span>
+                <div class="tech-card">
+                    <span>⚙️</span>
                     <h3>Jenkins</h3>
-                    <p>Build & Test</p>
+                    <p>CI/CD</p>
                 </div>
 
-                <div class="stage">
-                    <span>03</span>
+                <div class="tech-card">
+                    <span>🔍</span>
+                    <h3>SonarQube</h3>
+                    <p>Code Quality</p>
+                </div>
+
+                <div class="tech-card">
+                    <span>🛡️</span>
+                    <h3>Trivy</h3>
+                    <p>Security Scanning</p>
+                </div>
+
+                <div class="tech-card">
+                    <span>🐳</span>
                     <h3>Docker</h3>
-                    <p>Container Image</p>
+                    <p>Containers</p>
                 </div>
 
-                <div class="stage">
-                    <span>04</span>
+                <div class="tech-card">
+                    <span>🏗️</span>
+                    <h3>Terraform</h3>
+                    <p>Infrastructure as Code</p>
+                </div>
+
+                <div class="tech-card">
+                    <span>☸️</span>
                     <h3>Kubernetes</h3>
-                    <p>Deployment</p>
+                    <p>Container Orchestration</p>
                 </div>
 
             </div>
 
         </section>
 
-        <footer>
-            Insurance Release Automation Platform |
-            DevOps Portfolio Project
+
+        <!-- DASHBOARD MESSAGE -->
+
+        <p id="releaseMessage" role="status" aria-live="polite"></p>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>
+                © SecureLife Insurance |
+                Insurance Release Automation Platform
+            </p>
+
+            <span>DevOps Portfolio Demonstration</span>
+
         </footer>
 
     </main>
