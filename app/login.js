@@ -112,9 +112,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // Demo only, no authentication performed
 
         displayMessage(
-            "Demo mode: Login form validated. Authentication is not connected.",
+            "Demo mode: Opening Customer Dashboard...",
             "green"
-        );
+    );
+
+        setTimeout(function () {
+            window.location.href = "customer.html";
+        },      800);
 
     });
 
@@ -196,3 +200,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+displayMessage(
+    "Demo mode: Opening Customer Dashboard...",
+    "green"
+);
+
+setTimeout(function () {
+    window.location.href = "customer.html";
+}, 800);
